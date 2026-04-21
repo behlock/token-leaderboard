@@ -1,0 +1,53 @@
+[package]
+name = "token-leaderboard"
+version = "0.1.0"
+edition = "2021"
+description = "Token usage leaderboard"
+authors = ["walid"]
+license = "MIT"
+
+[dependencies]
+# CLI
+clap = { version = "4.5", features = ["derive", "env"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Directory traversal (walk ~/.claude/projects)
+walkdir = "2"
+
+# Remote libSQL (Turso) client
+libsql = "0.9"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Timestamps
+chrono = { version = "0.4", features = ["serde"] }
+
+# Hashing (cwd_hash so raw paths never leave the laptop)
+sha2 = "0.10"
+hex = "0.4"
+
+# Config
+dotenvy = "0.15"
+dirs = "5.0"
+
+# Error handling
+thiserror = "2.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+tempfile = "3.24"
+
+[[bin]]
+name = "token-leaderboard"
+path = "src/main.rs"
+
+[lib]
+name = "token_leaderboard"
+path = "src/lib.rs"
